@@ -1,363 +1,177 @@
-	// Sticky Navbar
-    let header = document.querySelector('header');
-    let menu = document.querySelector('#menu-icon');
-    let navbar = document.querySelector('.navbar');
-     
-     
-    window.addEventListener('scroll', () => {
-        header.classList.toggle('shadow', window.scrollY > 0);
+/* Prince Kumar Singh — Portfolio v3 */
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Theme toggle (persisted) ---------- */
+  var themeToggle = document.getElementById("theme-toggle");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#f7f7fb" : "#07070b");
+  }
+  applyTheme(root.getAttribute("data-theme") || "dark");
+  themeToggle.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  /* ---------- Mobile menu ---------- */
+  var menuToggle = document.getElementById("menu-toggle");
+  var navLinks = document.getElementById("nav-links");
+  function setMenu(open) {
+    navLinks.classList.toggle("open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuToggle.querySelector("i").className = open ? "bx bx-x" : "bx bx-menu";
+  }
+  menuToggle.addEventListener("click", function () {
+    setMenu(!navLinks.classList.contains("open"));
+  });
+  navLinks.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setMenu(false);
+  });
+  document.addEventListener("click", function (e) {
+    if (navLinks.classList.contains("open") && !e.target.closest(".nav")) setMenu(false);
+  });
+
+  /* ---------- Header state + scroll progress ---------- */
+  var header = document.querySelector(".site-header");
+  var progress = document.querySelector(".scroll-progress");
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY;
+    header.classList.toggle("scrolled", y > 10);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive: true });
+  onScroll();
+
+  /* ---------- Scroll-spy for nav ---------- */
+  var linkMap = {};
+  navLinks.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    linkMap[a.getAttribute("href").slice(1)] = a;
+  });
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      Object.keys(linkMap).forEach(function (id) { linkMap[id].classList.remove("active"); });
+      var link = linkMap[entry.target.id];
+      if (link) link.classList.add("active");
     });
-     
-    menu.onclick = () => {
-        navbar.classList.toggle('active');
-        menu.classList.toggle('bx-x');
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
+
+  /* ---------- Reveal on scroll (with sibling stagger) ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  reveals.forEach(function (el) {
+    var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) {
+      return c.classList.contains("reveal");
+    });
+    var i = siblings.indexOf(el);
+    if (i > 0) el.style.setProperty("--d", Math.min(i * 0.08, 0.48) + "s");
+  });
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* ---------- Animated counters ---------- */
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (prefersReducedMotion) { el.textContent = target; return; }
+    var duration = 1600;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
     }
-    // window.onscroll = () => {
-    //     if (navbar.classList.contains('active')) {
-    //         navbar.classList.remove('active');
-    //         menu.classList.remove('bx-x');
-    //     }
-    // }
-     
-    // Dark Mode
-    let darkmode = document.querySelector('#darkmode');
-     
-    darkmode.onclick = () => {
-        if(darkmode.classList.contains('bx-moon')){
-            darkmode.classList.replace('bx-moon','bx-sun');
-            document.body.classList.add('active');
-        }else{
-            darkmode.classList.replace('bx-sun','bx-moon');
-            document.body.classList.remove('active');
-        }
-    }
-
-    const downloadButton = document.getElementById("download-button");
-    downloadButton.addEventListener("click", function () {
-      // Add your desired tracking or logging code here
+    requestAnimationFrame(step);
+  }
+  var counterObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
     });
+  }, { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach(function (el) { counterObserver.observe(el); });
 
-    // Enhanced Skills and Experience Animations
-    document.addEventListener('DOMContentLoaded', function() {
-        // Intersection Observer for scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+  /* ---------- Typing effect ---------- */
+  var typedEl = document.getElementById("typed");
+  var roles = ["Software Engineer", "Backend Developer", "Integration Engineer", "AI Automation Builder", "Full-Stack Developer"];
+  if (typedEl && !prefersReducedMotion) {
+    var r = 0, c = roles[0].length, deleting = true;
+    var tick = function () {
+      if (deleting) {
+        c--;
+        if (c === 0) { deleting = false; r = (r + 1) % roles.length; }
+      } else {
+        c++;
+      }
+      typedEl.textContent = roles[r].slice(0, c);
+      var delay = deleting ? 45 : 85;
+      if (!deleting && c === roles[r].length) { deleting = true; delay = 2000; }
+      setTimeout(tick, delay);
+    };
+    setTimeout(tick, 2200);
+  }
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    if (entry.target.classList.contains('skills-container')) {
-                        animateSkillsSection(entry.target);
-                    } else if (entry.target.classList.contains('timeline-container')) {
-                        animateTimelineSection(entry.target);
-                    } else if (entry.target.classList.contains('education-timeline-container')) {
-                        animateEducationTimelineSection(entry.target);
-                    } else if (entry.target.classList.contains('projects-container')) {
-                        animateProjectsSection(entry.target);
-                    } else if (entry.target.classList.contains('experience')) {
-                        animateExperienceSection(entry.target);
-                    }
-                }
-            });
-        }, observerOptions);
+  /* ---------- Cursor spotlight on cards ---------- */
+  if (window.matchMedia("(hover: hover)").matches) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target.closest(".spotlight");
+      if (!card) return;
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - rect.left + "px");
+      card.style.setProperty("--my", e.clientY - rect.top + "px");
+    }, { passive: true });
+  }
 
-        // Observe sections
-        const skillsContainer = document.querySelector('.skills-container');
-        const timelineContainer = document.querySelector('.timeline-container');
-        const educationTimelineContainer = document.querySelector('.education-timeline-container');
-        const projectsContainer = document.querySelector('.projects-container');
-        const experienceSection = document.querySelector('.experience');
-        
-        if (skillsContainer) observer.observe(skillsContainer);
-        if (timelineContainer) observer.observe(timelineContainer);
-        if (educationTimelineContainer) observer.observe(educationTimelineContainer);
-        if (projectsContainer) observer.observe(projectsContainer);
-        if (experienceSection) observer.observe(experienceSection);
-
-        // Animate Experience Section Background
-        function animateExperienceSection(section) {
-            section.classList.add('animate');
-        }
-
-        // Animate Skills Section
-        function animateSkillsSection(container) {
-            // Animate the section background
-            const skillsSection = document.querySelector('.skills');
-            if (skillsSection) {
-                skillsSection.classList.add('animate');
-                
-                // Animate the heading
-                const heading = skillsSection.querySelector('.heading');
-                if (heading) {
-                    animateHeading(heading);
-                }
-            }
-            
-            // Trigger container animation
-            container.style.opacity = '1';
-            container.style.transform = 'translateY(0)';
-
-            // Animate skill cards with stagger
-            const skillCards = container.querySelectorAll('.skill-card');
-            skillCards.forEach((card, index) => {
-                setTimeout(() => {
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                    
-                    // Animate the category badge
-                    const badge = card.querySelector('.category-badge');
-                    if (badge) {
-                        setTimeout(() => {
-                            badge.style.transform = 'translateY(-3px)';
-                            badge.style.opacity = '1';
-                            
-                            setTimeout(() => {
-                                badge.style.transform = 'translateY(0)';
-                                badge.style.opacity = '0.7';
-                            }, 800);
-                        }, 300);
-                    }
-                    
-                    // Animate the icon with a bounce effect
-                    const icon = card.querySelector('.skill-icon');
-                    if (icon) {
-                        setTimeout(() => {
-                            icon.style.transform = 'scale(1.1) rotate(5deg)';
-                            
-                            setTimeout(() => {
-                                icon.style.transform = 'scale(1) rotate(0deg)';
-                            }, 400);
-                        }, 200);
-                    }
-                    
-                    // Animate skill tags with cascade effect
-                    const skillTags = card.querySelectorAll('.skill-tag');
-                    skillTags.forEach((tag, tagIndex) => {
-                        setTimeout(() => {
-                            tag.style.opacity = '1';
-                            tag.style.transform = 'translateY(0)';
-                        }, 300 + (tagIndex * 60));
-                    });
-                    
-                }, index * 150);
-            });
-        }
-
-        // Enhanced Timeline Section Animation
-        function animateTimelineSection(container) {
-            const timelineItems = container.querySelectorAll('.timeline-item');
-            timelineItems.forEach((item, index) => {
-                setTimeout(() => {
-                    item.classList.add('animate');
-                    
-                    // Add subtle animation to achievement items
-                    const achievementItems = item.querySelectorAll('.achievement-item');
-                    achievementItems.forEach((achievement, achIndex) => {
-                        setTimeout(() => {
-                            achievement.style.opacity = '1';
-                            achievement.style.transform = 'translateX(0)';
-                        }, achIndex * 100 + 300);
-                    });
-                }, index * 200);
-            });
-        }
-
-        // Enhanced Education Timeline Section Animation
-        function animateEducationTimelineSection(container) {
-            const educationItems = container.querySelectorAll('.education-item');
-            educationItems.forEach((item, index) => {
-                setTimeout(() => {
-                    item.classList.add('animate');
-                    
-                    // Add subtle animation to info items
-                    const infoItems = item.querySelectorAll('.info-item');
-                    infoItems.forEach((info, infoIndex) => {
-                        setTimeout(() => {
-                            info.style.opacity = '1';
-                            info.style.transform = 'translateY(0)';
-                        }, infoIndex * 100 + 300);
-                    });
-                }, index * 200);
-            });
-        }
-
-        // Enhanced Projects Section Animation
-        function animateProjectsSection(container) {
-            const projectCards = container.querySelectorAll('.project-card');
-            projectCards.forEach((card, index) => {
-                setTimeout(() => {
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                    
-                    // Add subtle animation to tech tags
-                    const techTags = card.querySelectorAll('.tech-tag');
-                    techTags.forEach((tag, tagIndex) => {
-                        setTimeout(() => {
-                            tag.style.opacity = '1';
-                            tag.style.transform = 'translateY(0)';
-                        }, tagIndex * 50 + 300);
-                    });
-                }, index * 150);
-            });
-        }
-
-        // Animate Headings
-        function animateHeading(element) {
-            if (element) {
-                const h2 = element.querySelector('h2');
-                const span = element.querySelector('span');
-                
-                if (h2) {
-                    h2.style.opacity = '0';
-                    h2.style.transform = 'translateY(20px)';
-                    setTimeout(() => {
-                        h2.style.transition = 'all 0.5s ease';
-                        h2.style.opacity = '1';
-                        h2.style.transform = 'translateY(0)';
-                    }, 100);
-                }
-                
-                if (span) {
-                    span.style.opacity = '0';
-                    span.style.transform = 'translateY(20px)';
-                    setTimeout(() => {
-                        span.style.transition = 'all 0.5s ease';
-                        span.style.opacity = '1';
-                        span.style.transform = 'translateY(0)';
-                    }, 300);
-                }
-            }
-        }
-
-        // Add hover and mouse-follow effects for skill cards
-        const skillCards = document.querySelectorAll('.skill-card');
-        skillCards.forEach(card => {
-            // Mouse-follow spotlight effect
-            card.addEventListener('mousemove', function(e) {
-                const rect = this.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / rect.width) * 100;
-                const y = ((e.clientY - rect.top) / rect.height) * 100;
-                
-                this.style.setProperty('--x', `${x}%`);
-                this.style.setProperty('--y', `${y}%`);
-            });
-            
-            card.addEventListener('mouseenter', function() {
-                // Add gentle pulse animation to icon
-                const icon = this.querySelector('.skill-icon');
-                if (icon) {
-                    icon.style.transform = 'scale(1.05) rotate(5deg)';
-                }
-                
-                // Animate the icon container decorative elements
-                const iconContainer = this.querySelector('.skill-icon-container');
-                if (iconContainer) {
-                    iconContainer.style.transform = 'translateY(-2px)';
-                }
-                
-                // Animate category badge
-                const badge = this.querySelector('.category-badge');
-                if (badge) {
-                    badge.style.transform = 'translateY(-3px)';
-                    badge.style.opacity = '1';
-                }
-                
-                // Animate skill tags on hover
-                const skillTags = this.querySelectorAll('.skill-tag');
-                skillTags.forEach((tag, index) => {
-                    setTimeout(() => {
-                        tag.style.background = 'rgba(17, 181, 178, 0.18)';
-                        tag.style.borderColor = 'var(--main-color)';
-                    }, index * 20);
-                });
-            });
-
-            card.addEventListener('mouseleave', function() {
-                // Reset icon transform
-                const icon = this.querySelector('.skill-icon');
-                if (icon) {
-                    icon.style.transform = 'scale(1) rotate(0deg)';
-                }
-                
-                // Reset icon container
-                const iconContainer = this.querySelector('.skill-icon-container');
-                if (iconContainer) {
-                    iconContainer.style.transform = 'translateY(0)';
-                }
-                
-                // Reset category badge
-                const badge = this.querySelector('.category-badge');
-                if (badge) {
-                    badge.style.transform = 'translateY(0)';
-                    badge.style.opacity = '0.7';
-                }
-                
-                // Reset skill tags
-                const skillTags = this.querySelectorAll('.skill-tag');
-                skillTags.forEach(tag => {
-                    tag.style.background = 'rgba(17, 181, 178, 0.08)';
-                    tag.style.borderColor = 'rgba(17, 181, 178, 0.2)';
-                });
-            });
-        });
-
-        // Add hover effects for timeline items
-        const timelineItems = document.querySelectorAll('.timeline-item');
-        timelineItems.forEach(item => {
-            item.addEventListener('mouseenter', function() {
-                // Add gentle lift animation
-                const details = this.querySelector('.experience-details');
-                const logo = this.querySelector('.company-logo');
-                
-                if (details) {
-                    details.style.transform = 'translateY(-5px)';
-                }
-                if (logo) {
-                    logo.style.transform = 'scale(1.1)';
-                }
-            });
-
-            item.addEventListener('mouseleave', function() {
-                // Reset transforms
-                const details = this.querySelector('.experience-details');
-                const logo = this.querySelector('.company-logo');
-                
-                if (details) {
-                    details.style.transform = 'translateY(0)';
-                }
-                if (logo) {
-                    logo.style.transform = 'scale(1)';
-                }
-            });
-        });
-
-        // Initialize sections that are already in view
-        if (skillsContainer && isElementInViewport(skillsContainer)) {
-            animateSkillsSection(skillsContainer);
-        }
-        if (timelineContainer && isElementInViewport(timelineContainer)) {
-            animateTimelineSection(timelineContainer);
-        }
-        if (educationTimelineContainer && isElementInViewport(educationTimelineContainer)) {
-            animateEducationTimelineSection(educationTimelineContainer);
-        }
-        if (projectsContainer && isElementInViewport(projectsContainer)) {
-            animateProjectsSection(projectsContainer);
-        }
-        if (experienceSection && isElementInViewport(experienceSection)) {
-            animateExperienceSection(experienceSection);
-        }
-
-        // Helper function to check if element is in viewport
-        function isElementInViewport(element) {
-            const rect = element.getBoundingClientRect();
-            return (
-                rect.top >= 0 &&
-                rect.left >= 0 &&
-                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-            );
-        }
+  /* ---------- Copy email ---------- */
+  var copyBtn = document.getElementById("copy-email");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var email = copyBtn.getAttribute("data-email");
+      var label = copyBtn.querySelector("span");
+      var icon = copyBtn.querySelector("i");
+      var done = function () {
+        label.textContent = "Copied!";
+        icon.className = "bx bx-check";
+        setTimeout(function () { label.textContent = "Copy email"; icon.className = "bx bx-copy"; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done, function () { window.location.href = "mailto:" + email; });
+      } else {
+        window.location.href = "mailto:" + email;
+      }
     });
+  }
+
+  /* ---------- Footer year ---------- */
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+})();

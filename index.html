@@ -1,771 +1,618 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prince Kumar Singh - Software Engineer | Full Stack Developer | AI Automation Engineer</title>
-    <meta name="description" content="Prince Kumar Singh is a Full Stack Developer with 2.5+ years of experience building scalable web applications, REST APIs, and data workflows." />
-    <meta name="keywords" content="Prince Kumar Singh, princid, Software Engineer, Full Stack Developer, Backend Developer, Node.js, Laravel, React, Next.js, PostgreSQL" />
+    <title>Prince Kumar Singh — Software Engineer · Backend, Integrations & AI Automation</title>
+    <meta name="description" content="Prince Kumar Singh is a Software Engineer with 3+ years of experience building full-stack web applications, scalable REST APIs, third-party integrations, and AI-powered automation workflows." />
+    <meta name="keywords" content="Prince Kumar Singh, princid, Software Engineer, Full Stack Developer, Backend Developer, Node.js, Laravel, React, Next.js, PostgreSQL, n8n, AI Automation, Claude Code" />
     <meta name="author" content="Prince Kumar Singh" />
-    
-    <!-- Open Graph / Social Media Meta Tags -->
-    <meta property="og:title" content="Prince Kumar Singh - Software Engineer" />
-    <meta property="og:description" content="Full Stack Developer with 2.5+ years of experience building scalable web applications, REST APIs, and data workflows." />
-    <meta property="og:image" content="assets/aboutme.png" />
+    <meta name="theme-color" content="#07070b" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Prince Kumar Singh — Software Engineer" />
+    <meta property="og:description" content="3+ years building scalable APIs, third-party integrations and AI-powered automation workflows." />
+    <meta property="og:image" content="https://princid.github.io/assets/prince-profile.jpg" />
     <meta property="og:url" content="https://princid.github.io" />
-    
-    <!-- Twitter Card Meta Tags -->
+
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Prince Kumar Singh - Software Engineer" />
-    <meta name="twitter:description" content="Full Stack Developer building scalable web applications and REST APIs. View my portfolio and projects." />
-    
-    <!-- Canonical URL -->
+    <meta name="twitter:title" content="Prince Kumar Singh — Software Engineer" />
+    <meta name="twitter:description" content="Backend, integrations & AI automation. View my work, experience and projects." />
+    <meta name="twitter:image" content="https://princid.github.io/assets/prince-profile.jpg" />
+
     <link rel="canonical" href="https://princid.github.io" />
-    
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="assets/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="assets/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="assets/favicon-16x16.png"
-    />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
     <link rel="manifest" href="assets/site.webmanifest" />
-    <!-- Link To CSS -->
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" />
+    <!-- Styles -->
     <link rel="stylesheet" href="./css/style.css" />
-    <!-- Box Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
-    />
+
+    <!-- Apply saved theme before paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.classList.remove("no-js");
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body>
-    <!-- Navbar -->
-    <header>
-      <a href="#" class="logo">.PRINCE.</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="bg-decor" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
 
-      <div class="bx bx-menu" id="menu-icon"></div>
+    <!-- ============ NAV ============ -->
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary">
+        <a href="#home" class="logo" aria-label="Prince Kumar Singh — home">
+          <span class="logo-mark">P</span><span class="logo-text">prince<span class="accent">.</span>dev</span>
+        </a>
 
-      <ul class="navbar">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#project">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#footer">Contact</a></li>
-        <div class="bx bx-moon" id="darkmode"></div>
-      </ul>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+            <i class="bx bx-sun icon-sun"></i><i class="bx bx-moon icon-moon"></i>
+          </button>
+          <a href="assets/Prince_Resume.pdf" class="btn btn-sm btn-primary nav-cta" download>Resume <i class="bx bx-download"></i></a>
+          <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <i class="bx bx-menu"></i>
+          </button>
+        </div>
+      </nav>
     </header>
-    <main>
-      <!-- Home -->
-      <section class="home" id="home">
-        <div class="social">
-          <a target="_blank" href="https://www.linkedin.com/in/princid/">
-            <i class="bx bxl-linkedin"></i>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero container" id="home">
+        <div class="hero-content">
+          <a class="status-pill reveal" href="#experience">
+            <span class="pulse-dot"></span>
+            Software Developer @ <strong>uEngage</strong>
+            <i class="bx bx-right-arrow-alt"></i>
           </a>
-          <a target="_blank" href="https://github.com/princid"><i class="bx bxl-github"></i></a>
-          <a target="_blank" href="https://www.instagram.com/priincerajpoot/">
-            <i class="bx bxl-instagram"></i>
-          </a>
-          <a target="_blank" href="https://mail.google.com/mail/u/0/?fs=1&tf=cm&to=connect.prince@outlook.com">
-            <i class="bx bxl-gmail"></i>
-          </a>
-        </div>
-        <div class="home-img">
-          <img src="assets/Prince.png" alt="Prince Kumar Singh - Full Stack Developer Animated Avatar" />
-        </div>
-        <div class="home-text">
-          <span>Hey there! Myself</span>
-          <h1>Prince Kumar Singh.</h1>
-          <br />
-          <h2>
-            <b>Software Engineer</b> — Full Stack Developer | AI Automation Engineer
-          </h2>
-          <p class="intro-text">
-            2.5+ years building scalable web applications, REST APIs, and optimizing data workflows. Turning complex problems into clean, production-ready solutions.
+
+          <p class="hero-hello reveal">Hi, I'm <strong>Prince Kumar Singh</strong> <span class="wave" aria-hidden="true">👋</span></p>
+
+          <h1 class="hero-title reveal">
+            I build <span class="gradient-text">APIs, integrations</span> &amp; <span class="gradient-text">AI workflows</span> that scale.
+          </h1>
+
+          <p class="hero-sub reveal">
+            <span class="typed-prefix">&gt;_</span>
+            <span class="typed" id="typed" aria-live="polite">Software Engineer</span><span class="caret" aria-hidden="true"></span>
           </p>
-          <a
-            href="assets/Prince_Resume.pdf"
-            download
-            id="download-button"
-            class="btn"
-          >
-            Download Resume ⇓</a
-          >
+
+          <p class="hero-desc reveal">
+            3+ years shipping full-stack web applications, scalable REST APIs, third-party integrations and AI-powered automation —
+            with Node.js, Laravel, PostgreSQL, React and n8n.
+          </p>
+
+          <div class="hero-ctas reveal">
+            <a href="#projects" class="btn btn-primary">View my work <i class="bx bx-right-arrow-alt"></i></a>
+            <a href="assets/Prince_Resume.pdf" class="btn btn-ghost" download>Download résumé <i class="bx bx-download"></i></a>
+          </div>
+
+          <ul class="hero-social reveal" aria-label="Social links">
+            <li><a href="https://www.linkedin.com/in/princid/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a></li>
+            <li><a href="https://github.com/princid" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a></li>
+            <li><a href="mailto:connect.prince@outlook.com" aria-label="Email"><i class="bx bx-envelope"></i></a></li>
+            <li><a href="https://www.instagram.com/priincerajpoot/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bx bxl-instagram"></i></a></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait">
+            <div class="portrait-ring"></div>
+            <img src="assets/prince-profile.jpg" alt="Portrait of Prince Kumar Singh" width="900" height="1188" fetchpriority="high" />
+            <div class="portrait-shade"></div>
+          </div>
+
+          <div class="float-chip chip-1">
+            <i class="bx bx-git-branch"></i>
+            <div><strong>14</strong><span>LSP partners live</span></div>
+          </div>
+          <div class="float-chip chip-2">
+            <i class="bx bx-bolt-circle"></i>
+            <div><strong>1.5d → 30m</strong><span>migration time</span></div>
+          </div>
+          <div class="float-chip chip-3">
+            <i class="bx bx-bot"></i>
+            <div><strong>AI-native</strong><span>Claude Code · n8n</span></div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+          <span></span>
+        </a>
+      </section>
+
+      <!-- ============ TECH MARQUEE ============ -->
+      <div class="marquee" aria-label="Technologies I work with">
+        <div class="marquee-track">
+          <span>Node.js</span><span>Laravel</span><span>PostgreSQL</span><span>React</span><span>Next.js</span><span>n8n</span><span>Claude Code</span><span>LangChain</span><span>OpenRouter</span><span>Meilisearch</span><span>MongoDB</span><span>TailwindCSS</span><span>HubSpot API</span><span>REST · Webhooks</span>
+          <span aria-hidden="true">Node.js</span><span aria-hidden="true">Laravel</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">React</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">n8n</span><span aria-hidden="true">Claude Code</span><span aria-hidden="true">LangChain</span><span aria-hidden="true">OpenRouter</span><span aria-hidden="true">Meilisearch</span><span aria-hidden="true">MongoDB</span><span aria-hidden="true">TailwindCSS</span><span aria-hidden="true">HubSpot API</span><span aria-hidden="true">REST · Webhooks</span>
+        </div>
+      </div>
+
+      <!-- ============ IMPACT ============ -->
+      <section class="impact container" aria-label="Impact in numbers">
+        <div class="stat reveal">
+          <div class="stat-num"><span data-count="3">0</span>+</div>
+          <div class="stat-label">Years of engineering experience</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num"><span data-count="80">0</span>K+</div>
+          <div class="stat-label">Products synced &amp; migrated</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num"><span data-count="43">0</span>%</div>
+          <div class="stat-label">Increase in 3PL requests</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num"><span data-count="94">0</span>%+</div>
+          <div class="stat-label">Daily task fulfillment rate</div>
         </div>
       </section>
-      <hr />
-      <!-- About -->
-      <section class="about" id="about">
-        <div class="heading">
-          <h2><b>About Me</b></h2>
-          <span>Introduction</span>
-        </div>
-        <!-- About Content -->
-        <div class="about-container">
-          <div class="about-img">
-            <img src="assets/aboutme.png" alt="Prince Kumar Singh - Professional Photo" />
-          </div>
-          <div class="about-text">
-            <p>
-              I am a <strong>Full Stack Developer</strong> with
-              <strong>2.5+ years</strong> of experience building scalable web
-              applications for <strong>e-commerce and SaaS platforms</strong>. I
-              specialize in designing <strong>REST APIs</strong>, optimizing data
-              pipelines, integrating third-party systems, and building automation
-              workflows that improve operational efficiency.
+
+      <!-- ============ ABOUT ============ -->
+      <section class="section container" id="about">
+        <header class="section-head reveal">
+          <span class="eyebrow">01 — About</span>
+          <h2>Engineer who turns messy systems into <span class="gradient-text">clean, reliable pipelines.</span></h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="lead">
+              I'm a <strong>Software Engineer</strong> with 3+ years of experience building full-stack web applications,
+              scalable REST APIs, third-party integrations and AI-powered automation workflows.
             </p>
-
             <p>
-              I work primarily with <strong>Node.js</strong>,
-              <strong>Laravel</strong>, and SQL-based databases such as
-              <strong>PostgreSQL</strong> and <strong>MySQL</strong>, while also
-              developing modern interfaces using <strong>React.js</strong> and
-              <strong>Next.js</strong>. My experience includes handling large
-              datasets, API integrations, search infrastructure, CRM
-              integrations, and performance optimization — such as reducing a
-              data migration process from <strong>1.5 days to 30 minutes</strong>
-              through batch processing and query optimization.
+              At <strong>uEngage</strong>, I designed a registry-driven 3PL/LSP framework with reusable adapters that grew the
+              logistics network to 14 partners. Before that, at <strong>Mind2web</strong>, I built e-commerce backends and data
+              pipelines — including a RagicDB → PostgreSQL migration for 80,000+ products that went from ~1.5 days to ~30 minutes.
             </p>
-
             <p>
-              I also build automation systems and integrations with CRM and
-              workflow platforms like <strong>HubSpot</strong>,
-              <strong>GoHighLevel</strong>, <strong>Clay</strong>, and
-              <strong>n8n</strong>, enabling automated lead management, data
-              synchronization, and business workflow automation.
+              I lean heavily on <strong>AI-assisted development</strong> — Claude Code, Cursor and Copilot — to move faster
+              without compromising code quality, and I build LLM-powered automations with n8n, LangChain and OpenRouter.
             </p>
-
-            <p>
-              I enjoy solving complex backend problems, improving system
-              efficiency, and building end-to-end features that power real-world
-              applications.
-            </p>
-          </div>
-        </div>
-      </section>
-      <hr />
-
-      <!-- Experience -->
-      <section class="experience" id="experience">
-        <div class="heading">
-          <h2><b>Work Experience</b></h2>
-          <span>My Professional Journey</span>
-        </div>
-        <div class="timeline-container">
-          <div class="timeline">
-            <div class="timeline-item" data-animation="slide-right">
-              <div class="timeline-checkpoint">
-                
-                <div class="company-logo">
-                  <i class='bx bx-buildings'></i>
-                </div>
-              </div>
-              <div class="experience-details">
-                <div class="experience-desktop-header-view">
-                  <div class="experience-header">
-                    <h3>Software Engineer</h3>
-                    <h4>Mind2web, Mohali, Punjab</h4>
-                    <div class="timeline-date-mobile">
-                      <span>Aug 2023 - Feb 2026</span>
-                    </div>
-                  </div>
-                  <div class="timeline-date">
-                    <span class="category-badge">Aug 2023 - Feb 2026</span>
-                  </div>
-                </div>
-                <div class="experience-achievements">
-                  <div class="achievement-item">
-                    <i class='bx bx-check-circle'></i>
-                    <p>Built and optimized <strong>backend services and REST APIs</strong> for e-commerce and SaaS platforms using <strong>Node.js, Laravel, and PostgreSQL</strong>.</p>
-                  </div>
-                  <div class="achievement-item">
-                    <i class='bx bx-check-circle'></i>
-                    <p>Integrated <strong>ICECAT API</strong> to sync <strong>80,000+ product records</strong> and developed automated data migration pipelines from RagicDB to PostgreSQL, reducing processing time from <strong>~1.5 days to ~30 minutes</strong>.</p>
-                  </div>
-                  <div class="achievement-item">
-                    <i class='bx bx-check-circle'></i>
-                    <p>Implemented core <strong>e-commerce features</strong> including cart and checkout workflows with <strong>session management and role-based pricing logic</strong>.</p>
-                  </div>
-                  <div class="achievement-item">
-                    <i class='bx bx-check-circle'></i>
-                    <p>Enabled fast product discovery by integrating <strong>Meilisearch</strong> for search and filtering across 80,000+ products, and developed <strong>internal admin dashboards</strong> using Next.js and React.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <hr />
-      <!-- Skills -->
-      <section class="skills" id="skills">
-        <div class="heading">
-          <h2><b>Technical Skills</b></h2>
-          <span>My Skillset</span>
-        </div>
-        <div class="skills-container">
-          <div class="skill-card" data-category="languages">
-            <span class="category-badge">Core</span>
-            <div class="skill-header">
-              <div class="skill-icon-container">
-                <div class="skill-icon">
-                  <i class='bx bx-code-alt'></i>
-                </div>
-              </div>
-              <h3>Languages</h3>
-            </div>
-            <div class="skills-divider"></div>
-            <div class="skills-list">
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">PHP</span>
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">HTML</span>
-              <span class="skill-tag">CSS</span>
-              <span class="skill-tag">Python</span>
+            <div class="about-meta">
+              <span><i class="bx bx-map"></i> Chandigarh, India</span>
+              <span><i class="bx bx-cricket-ball"></i> Cricket</span>
+              <span><i class="bx bx-pencil"></i> Sketching</span>
             </div>
           </div>
 
-          <div class="skill-card" data-category="backend">
-            <span class="category-badge">Backend</span>
-            <div class="skill-header">
-              <div class="skill-icon-container">
-                <div class="skill-icon">
-                  <i class='bx bx-server'></i>
-                </div>
-              </div>
-              <h3>Backend</h3>
-            </div>
-            <div class="skills-divider"></div>
-            <div class="skills-list">
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">Laravel</span>
-              <span class="skill-tag">REST APIs</span>
-              <span class="skill-tag">Webhooks</span>
-              <span class="skill-tag">Cron Jobs</span>
-            </div>
-          </div>
-
-          <div class="skill-card" data-category="frontend">
-            <span class="category-badge">Frontend</span>
-            <div class="skill-header">
-              <div class="skill-icon-container">
-                <div class="skill-icon">
-                  <i class='bx bx-layout'></i>
-                </div>
-              </div>
+          <div class="focus-grid">
+            <article class="focus-card spotlight reveal">
+              <i class="bx bx-server"></i>
+              <h3>Backend &amp; APIs</h3>
+              <p>REST APIs, webhooks and services in Node.js &amp; Laravel on PostgreSQL.</p>
+            </article>
+            <article class="focus-card spotlight reveal">
+              <i class="bx bx-plug"></i>
+              <h3>Integrations</h3>
+              <p>Adapter-based partner integrations, CRMs, logistics &amp; product data feeds.</p>
+            </article>
+            <article class="focus-card spotlight reveal">
+              <i class="bx bx-bot"></i>
+              <h3>AI Automation</h3>
+              <p>LLM workflows with structured outputs, guardrails and fallbacks.</p>
+            </article>
+            <article class="focus-card spotlight reveal">
+              <i class="bx bx-layout"></i>
               <h3>Frontend</h3>
-            </div>
-            <div class="skills-divider"></div>
-            <div class="skills-list">
-              <span class="skill-tag">Next.js</span>
-              <span class="skill-tag">React.js</span>
-              <span class="skill-tag">TailwindCSS</span>
-              <span class="skill-tag">Bootstrap</span>
-              <span class="skill-tag">AJAX</span>
-              <span class="skill-tag">shadcn/ui</span>
-              <span class="skill-tag">HeroUI</span>
-            </div>
-          </div>
-
-          <div class="skill-card" data-category="databases">
-            <span class="category-badge">Data</span>
-            <div class="skill-header">
-              <div class="skill-icon-container">
-                <div class="skill-icon">
-                  <i class='bx bx-data'></i>
-                </div>
-              </div>
-              <h3>Databases</h3>
-            </div>
-            <div class="skills-divider"></div>
-            <div class="skills-list">
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">MongoDB</span>
-              <span class="skill-tag">MySQL</span>
-              <span class="skill-tag">RagicDB</span>
-            </div>
-          </div>
-
-          <div class="skill-card" data-category="tools">
-            <span class="category-badge">Tools</span>
-            <div class="skill-header">
-              <div class="skill-icon-container">
-                <div class="skill-icon">
-                  <i class='bx bx-wrench'></i>
-                </div>
-              </div>
-              <h3>Tools & Integration</h3>
-            </div>
-            <div class="skills-divider"></div>
-            <div class="skills-list">
-              <span class="skill-tag">ICECAT API</span>
-              <span class="skill-tag">Meilisearch</span>
-              <span class="skill-tag">GitHub</span>
-              <span class="skill-tag">Postman</span>
-              <span class="skill-tag">n8n</span>
-              <span class="skill-tag">make.com</span>
-              <span class="skill-tag">Hubspot</span>
-              <span class="skill-tag">GitHub Copilot</span>
-              <span class="skill-tag">Cursor AI</span>
-            </div>
+              <p>React &amp; Next.js dashboards and internal tools with Tailwind.</p>
+            </article>
           </div>
         </div>
       </section>
-      <hr />
-      <!-- Project -->
-      <section class="project" id="project">
-        <div class="heading">
-          <h2><b>Projects</b></h2>
-          <span>Professional & Personal Work</span>
-        </div>
-        <div class="projects-container">
 
-          <div class="project-card" data-category="professional">
-            <div class="project-image">
-              <img src="assets/project-6.png" alt="Naati Experts - CCL Training Platform" />
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="https://naatiexperts.com" target="_blank" class="project-link">
-                    <i class='bx bx-link-external'></i>
-                  </a>
+      <!-- ============ EXPERIENCE ============ -->
+      <section class="section container" id="experience">
+        <header class="section-head reveal">
+          <span class="eyebrow">02 — Experience</span>
+          <h2>Where I've <span class="gradient-text">shipped</span>.</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="job reveal">
+            <div class="job-meta">
+              <span class="job-date">May 2026 — Present</span>
+              <span class="job-loc"><i class="bx bx-map"></i> Chandigarh, India</span>
+              <span class="badge badge-live"><span class="pulse-dot"></span> Current</span>
+            </div>
+            <div class="job-card spotlight">
+              <div class="job-head">
+                <div class="job-logo">uE</div>
+                <div>
+                  <h3>Software Developer</h3>
+                  <p class="job-company">uEngage</p>
                 </div>
               </div>
+              <div class="job-metrics">
+                <div><strong>14</strong><span>LSP partners</span></div>
+                <div><strong>+43%</strong><span>3PL requests</span></div>
+                <div><strong>+47%</strong><span>fulfillment rate</span></div>
+                <div><strong>94%+</strong><span>daily fulfillment</span></div>
+              </div>
+              <ul class="job-points">
+                <li>Built a <strong>registry-driven 3PL/LSP framework</strong> with reusable adapters, onboarding <strong>5 new partners</strong> and migrating legacy integrations onto it.</li>
+                <li>Expanded the LSP network to <strong>14 partners</strong>, driving a <strong>43% increase in 3PL requests</strong> and <strong>47% growth in fulfillment rate</strong>, with daily task fulfillment consistently above <strong>94%</strong>.</li>
+                <li>Leveraged <strong>Claude Code</strong> to accelerate engineering workflows and maintain code quality across production integrations.</li>
+              </ul>
+              <ul class="tags">
+                <li>Integrations</li><li>Adapter pattern</li><li>Logistics / 3PL</li><li>Claude Code</li>
+              </ul>
             </div>
-            <div class="project-info">
-              <span class="project-category">Professional &mdash; Training Platform</span>
-              <h3>NAATI EXPERTS</h3>
-              <p>Full-stack CCL training platform with authentication, role-based dashboards, Stripe payments for subscription plans, trainer management, and blog content management.</p>
-            </div>
-          </div>
+          </li>
 
-          <div class="project-card" data-category="professional">
-            <div class="project-image">
-              <img src="assets/project-7.png" alt="Takeoff.Guru - AI Construction Estimation Platform" />
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="https://takeoff.guru" target="_blank" class="project-link">
-                    <i class='bx bx-link-external'></i>
-                  </a>
+          <li class="job reveal">
+            <div class="job-meta">
+              <span class="job-date">Aug 2023 — Feb 2026</span>
+              <span class="job-loc"><i class="bx bx-map"></i> Mohali, Punjab</span>
+            </div>
+            <div class="job-card spotlight">
+              <div class="job-head">
+                <div class="job-logo">M2</div>
+                <div>
+                  <h3>Software Engineer</h3>
+                  <p class="job-company">Mind2web</p>
                 </div>
               </div>
+              <div class="job-metrics">
+                <div><strong>80K+</strong><span>products synced</span></div>
+                <div><strong>~98%</strong><span>faster migrations</span></div>
+                <div><strong>2.5 yrs</strong><span>tenure</span></div>
+              </div>
+              <ul class="job-points">
+                <li>Built <strong>backend services and REST APIs</strong> using Node.js, Laravel and PostgreSQL for e-commerce workflows, including cart, checkout and role-based pricing.</li>
+                <li>Automated <strong>ICECAT sync</strong> and <strong>RagicDB → PostgreSQL migrations</strong> for <strong>80,000+ products</strong>, cutting processing time from <strong>~1.5 days to ~30 minutes</strong>.</li>
+                <li>Built <strong>Meilisearch</strong> product search and React/Next.js dashboards with <strong>n8n automation</strong> for internal operations.</li>
+              </ul>
+              <ul class="tags">
+                <li>Node.js</li><li>Laravel</li><li>PostgreSQL</li><li>Meilisearch</li><li>Next.js</li><li>n8n</li>
+              </ul>
             </div>
-            <div class="project-info">
-              <span class="project-category">Professional &mdash; SaaS Platform</span>
-              <h3>TAKEOFF.GURU</h3>
-              <p>AI-powered construction estimation platform that automates analysis of architectural drawings. Built quotation generation, draft-saving workflows, backend APIs, and internal dashboards.</p>
-            </div>
-          </div>
+          </li>
+        </ol>
+      </section>
 
-          <div class="project-card" data-category="web">
-            <div class="project-image">
-              <img src="assets/project-1.png" alt="UNICLUB Project Screenshot - College Community Platform" />
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="https://github.com/princid/UNICLUB" target="_blank" class="project-link">
-                    <i class='bx bxl-github'></i>
-                  </a>
-                  <a href="https://github.com/princid/UNICLUB" target="_blank" class="project-link">
-                    <i class='bx bx-link-external'></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <span class="project-category">Personal &mdash; Web App</span>
-              <h3>UNICLUB</h3>
-              <p>College community platform connecting students with event management and campus communication features.</p>
-              <div class="project-tech">
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">MongoDB</span>
-                <span class="tech-tag">Javascript</span>
-                <span class="tech-tag">Next UI</span>
-                <span class="tech-tag">CSS 3</span>
-                <span class="tech-tag">Figma</span>
-              </div>
-            </div>
-          </div>
+      <!-- ============ SKILLS ============ -->
+      <section class="section container" id="skills">
+        <header class="section-head reveal">
+          <span class="eyebrow">03 — Skills</span>
+          <h2>The <span class="gradient-text">toolkit</span>.</h2>
+        </header>
 
-          <div class="project-card" data-category="web">
-            <div class="project-image">
-              <img src="assets/mingley.png" alt="Mingley Project Screenshot - Social Media Application" />
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="https://github.com/princid/Mingley" target="_blank" class="project-link">
-                    <i class='bx bxl-github'></i>
-                  </a>
-                  <a href="https://github.com/princid/Mingley" target="_blank" class="project-link">
-                    <i class='bx bx-link-external'></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <span class="project-category">Personal &mdash; Web App</span>
-              <h3>MINGLEY</h3>
-              <p>Social media application with real-time messaging, content sharing, and interactive user engagement.</p>
-              <div class="project-tech">
-                <span class="tech-tag">PHP</span>
-                <span class="tech-tag">MySQL</span>
-                <span class="tech-tag">jQuery</span>
-                <span class="tech-tag">Bootstrap</span>
-                <span class="tech-tag">AJAX</span>
-                <span class="tech-tag">HTML 5</span>
-                <span class="tech-tag">CSS 3</span>
-              </div>
-            </div>
-          </div>
+        <div class="bento">
+          <article class="bento-card bento-feature spotlight reveal">
+            <div class="bento-head"><i class="bx bx-brain"></i><h3>AI &amp; Automation</h3><span class="badge">Focus area</span></div>
+            <p class="bento-note">Building with LLMs in production — structured outputs, parsing safeguards and fallbacks.</p>
+            <ul class="tags tags-lg">
+              <li>Claude Code</li><li>Cursor AI</li><li>GitHub Copilot</li><li>n8n</li><li>LangChain</li><li>OpenRouter</li><li>LLM APIs</li><li>make.com</li>
+            </ul>
+          </article>
 
-          <div class="project-card" data-category="ai">
-            <div class="project-image">
-              <img src="assets/project-8.png" alt="ATS Resume Checker Screenshot" />
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="https://github.com/princid/ats" target="_blank" class="project-link">
-                    <i class='bx bxl-github'></i>
-                  </a>
-                  <a href="https://checkyourats.vercel.app/" target="_blank" class="project-link">
-                    <i class='bx bx-link-external'></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <span class="project-category">Personal &mdash; AI Tool</span>
-              <h3>ATS RESUME CHECKER</h3>
-              <p>AI-powered ATS resume checker that analyzes resumes against job descriptions to improve match scores and optimize for applicant tracking systems.</p>
-              <div class="project-tech">
-                <span class="tech-tag">Next.js</span>
-                <span class="tech-tag">AI</span>
-                <span class="tech-tag">TailwindCSS</span>
-                <span class="tech-tag">Vercel</span>
-              </div>
-            </div>
-          </div>
+          <article class="bento-card spotlight reveal">
+            <div class="bento-head"><i class="bx bx-server"></i><h3>Backend</h3></div>
+            <ul class="tags">
+              <li>Node.js</li><li>Laravel</li><li>REST APIs</li><li>Webhooks</li><li>API Integrations</li><li>Cron Jobs</li>
+            </ul>
+          </article>
 
-          <div class="project-card" data-category="web">
-            <div class="project-image">
-              <img src="assets/project-2.png" alt="Expense Tracker Application Screenshot" />
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="https://github.com/princid/Expense-Tracker" target="_blank" class="project-link">
-                    <i class='bx bxl-github'></i>
-                  </a>
-                  <a href="https://github.com/princid/Expense-Tracker" target="_blank" class="project-link">
-                    <i class='bx bx-link-external'></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <span class="project-category">Web Application</span>
-              <h3>EXPENSE TRACKER</h3>
-              <p>Smart financial management tool with budget tracking, expense categorization, and insightful analytics dashboard.</p>
-              <div class="project-tech">
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">MongoDB</span>
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">Chart.js</span>
-                <span class="tech-tag">LocalStorage</span>
-              </div>
-            </div>
-          </div>
+          <article class="bento-card spotlight reveal">
+            <div class="bento-head"><i class="bx bx-code-alt"></i><h3>Languages</h3></div>
+            <ul class="tags">
+              <li>JavaScript</li><li>Python</li><li>PHP</li><li>SQL</li><li>HTML</li><li>CSS</li>
+            </ul>
+          </article>
 
-          <div class="project-card" data-category="web">
-            <div class="project-image">
-              <img src="assets/portfolio.png" alt="Portfolio Website Screenshot" />
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="https://github.com/princid/princid.github.io" target="_blank" class="project-link">
-                    <i class='bx bxl-github'></i>
-                  </a>
-                  <a href="https://princid.github.io" target="_blank" class="project-link">
-                    <i class='bx bx-link-external'></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <span class="project-category">Portfolio</span>
-              <h3>PORTFOLIO WEBSITE</h3>
-              <p>Modern, responsive portfolio website showcasing projects, skills, and professional journey with smooth animations.</p>
-              <div class="project-tech">
-                <span class="tech-tag">HTML5</span>
-                <span class="tech-tag">CSS3</span>
-                <span class="tech-tag">JavaScript</span>
-              </div>
-            </div>
-          </div>
+          <article class="bento-card spotlight reveal">
+            <div class="bento-head"><i class="bx bx-layout"></i><h3>Frontend</h3></div>
+            <ul class="tags">
+              <li>React.js</li><li>Next.js</li><li>TailwindCSS</li><li>shadcn/ui</li><li>Bootstrap</li><li>AJAX</li>
+            </ul>
+          </article>
 
-          <div class="project-card" data-category="design">
-            <div class="project-image">
-              <img src="assets/Google Clock.png" alt="Google Clock UI Design Screenshot" />
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="https://www.figma.com/file/FuDKPLoM6brMfkCHWNbL3q/Google-Clock-UI-Design?node-id=0%3A1&t=uQPSVyYFgBVMW832-1" target="_blank" class="project-link">
-                    <i class='bx bxl-figma'></i>
-                  </a>
-                  <a href="https://www.figma.com/file/FuDKPLoM6brMfkCHWNbL3q/Google-Clock-UI-Design?node-id=0%3A1&t=uQPSVyYFgBVMW832-1" target="_blank" class="project-link">
-                    <i class='bx bx-link-external'></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <span class="project-category">UI Design</span>
-              <h3>GOOGLE CLOCK UI</h3>
-              <p>Reimagined Google Clock interface with enhanced user experience, modern aesthetics, and improved functionality.</p>
-              <div class="project-tech">
-                <span class="tech-tag">Figma</span>
-                <span class="tech-tag">Material Design</span>
-                <span class="tech-tag">Animation</span>
-              </div>
-            </div>
-          </div>
+          <article class="bento-card spotlight reveal">
+            <div class="bento-head"><i class="bx bx-data"></i><h3>Databases &amp; Search</h3></div>
+            <ul class="tags">
+              <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>RagicDB</li><li>Meilisearch</li>
+            </ul>
+          </article>
 
-          <div class="project-card" data-category="ai">
-            <div class="project-image">
-              <img src="assets/Divynce.PNG" alt="Divynce OpenAI Project Screenshot" />
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a href="https://github.com/princid/Divynce_OpenAI" target="_blank" class="project-link">
-                    <i class='bx bxl-github'></i>
-                  </a>
-                  <a href="https://github.com/princid/Divynce_OpenAI" target="_blank" class="project-link">
-                    <i class='bx bx-link-external'></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <span class="project-category">AI Application</span>
-              <h3>DIVYNCE OPEN-AI</h3>
-              <p>AI-powered application leveraging OpenAI's capabilities for intelligent content generation and user interaction.</p>
-              <div class="project-tech">
-                <span class="tech-tag">OpenAI API</span>
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">Node.js</span>
-              </div>
-            </div>
-          </div>
-
+          <article class="bento-card spotlight reveal">
+            <div class="bento-head"><i class="bx bx-wrench"></i><h3>Tools &amp; APIs</h3></div>
+            <ul class="tags">
+              <li>Git</li><li>GitHub</li><li>Postman</li><li>HubSpot API</li><li>Gmail API</li><li>ICECAT API</li>
+            </ul>
+          </article>
         </div>
       </section>
-      <hr />
-    <!-- Education -->
-    <section class="education" id="education">
-      <div class="heading">
-        <h2><b>Education</b></h2>
-        <span>My Academic Background</span>
-      </div>
-      <div class="education-timeline-container">
-        <div class="education-timeline">
-          
-          <!-- University Education -->
-          <div class="education-item" data-animation="slide-right">
-            <div class="education-checkpoint">
-              <div class="education-logo">
-                <i class='bx bxs-graduation'></i>
-              </div>
-            </div>
-            <div class="education-details">
-              <div class="experience-desktop-header-view">
-                <div class="education-header">
-                  <h3>Bachelor of Technology</h3>
-                  <h4>Computer Science & Engineering</h4>
-                  <p class="education-school">I. K. Gujral Punjab Technical University, Mohali Campus</p>
-                  <div class="education-date-mobile">
-                    <span>Aug 2019 - July 2023</span>
-                  </div>
-                </div>
-                <div class="education-date">
-                  <span class="category-badge">2019 - 2023</span>
-                </div>
-              </div>
-              <div class="education-info">
-                <div class="info-item">
-                  <i class='bx bx-trophy'></i>
-                  <span><strong>CGPA: 8.16 / 10</strong></span>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          <!-- Higher Secondary -->
-          <div class="education-item" data-animation="slide-left">
-            <div class="education-checkpoint">
-              <div class="education-logo">
-                <i class='bx bxs-school'></i>
-              </div>
-            </div>
-            <div class="education-details">
-              <div class="experience-desktop-header-view">
-                <div class="education-header">
-                  <h3>Higher Secondary (XIIth)</h3>
-                  <h4>S.A. Eklavya Degree College, Jamui, Bihar</h4>
-                  <div class="education-date-mobile">
-                    <span>2016 - 2018</span>
-                  </div>
-                </div>
-                <div class="education-date">
-                  <span class="category-badge">2016 - 2018</span>
-                </div>
-              </div>
-              <div class="education-info">
-                <div class="info-item">
-                  <i class='bx bx-certification'></i>
-                  <span>BSEB Board</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      <!-- ============ PROJECTS ============ -->
+      <section class="section container" id="projects">
+        <header class="section-head reveal">
+          <span class="eyebrow">04 — Projects</span>
+          <h2>Selected <span class="gradient-text">work</span>.</h2>
+        </header>
 
-          <!-- Secondary Education -->
-          <div class="education-item" data-animation="slide-right">
-            <div class="education-checkpoint">
-              <div class="education-logo">
-                <i class='bx bxs-book-bookmark'></i>
+        <!-- Featured -->
+        <div class="featured">
+          <article class="feature reveal">
+            <div class="feature-visual pipeline-visual" aria-hidden="true">
+              <div class="pipe-node"><i class="bx bxl-gmail"></i><span>Inbound lead</span></div>
+              <div class="pipe-link"></div>
+              <div class="pipe-node"><i class="bx bx-network-chart"></i><span>n8n workflow</span></div>
+              <div class="pipe-link"></div>
+              <div class="pipe-node pipe-ai"><i class="bx bx-bot"></i><span>LLM · OpenRouter</span></div>
+              <div class="pipe-link"></div>
+              <div class="pipe-split">
+                <div class="pipe-node small"><i class="bx bx-target-lock"></i><span>Score</span></div>
+                <div class="pipe-node small"><i class="bx bx-category"></i><span>Intent</span></div>
+                <div class="pipe-node small"><i class="bx bx-git-branch"></i><span>Route</span></div>
               </div>
+              <div class="pipe-link"></div>
+              <div class="pipe-node"><i class="bx bx-user-check"></i><span>HubSpot CRM</span></div>
             </div>
-            <div class="education-details">
-              <div class="experience-desktop-header-view">
-                <div class="education-header">
-                  <h3>Secondary Education (Xth)</h3>
-                  <h4>D.A.V. Public School, Jamui, Bihar</h4>
-                  <div class="education-date-mobile">
-                    <span>2005 - 2016</span>
-                  </div>
-                </div>
-                <div class="education-date">
-                  <span class="category-badge">2005 - 2016</span>
-                </div>
-              </div>
-              <div class="education-info">
-                <div class="info-item">
-                  <i class='bx bx-certification'></i>
-                  <span>CBSE Board</span>
-                </div>
-              </div>
+            <div class="feature-body">
+              <span class="feature-kicker">AI Automation · Personal</span>
+              <h3>AI Sales Ops System</h3>
+              <p>An AI-powered lead qualification workflow that extracts lead data, scores it, classifies intent and routes leads automatically in HubSpot.</p>
+              <ul class="feature-points">
+                <li><i class="bx bx-check"></i> LLMs via OpenRouter / LangChain with structured outputs</li>
+                <li><i class="bx bx-check"></i> Parsing safeguards &amp; fallback handling for malformed responses</li>
+                <li><i class="bx bx-check"></i> End-to-end automation from Gmail to CRM</li>
+              </ul>
+              <ul class="tags"><li>n8n</li><li>HubSpot API</li><li>OpenRouter</li><li>LangChain</li><li>Gmail API</li></ul>
             </div>
-          </div>
+          </article>
 
+          <article class="feature reveal">
+            <a class="feature-visual" href="https://takeoff.guru" target="_blank" rel="noopener" aria-label="Open Takeoff.Guru">
+              <img src="assets/project-7.png" alt="Takeoff.Guru construction estimation platform" loading="lazy" />
+            </a>
+            <div class="feature-body">
+              <span class="feature-kicker">SaaS · Professional</span>
+              <h3>Takeoff.Guru</h3>
+              <p>An AI-powered construction estimation platform that analyzes architectural drawings and generates material quantities.</p>
+              <ul class="feature-points">
+                <li><i class="bx bx-check"></i> Backend APIs powering estimation operations</li>
+                <li><i class="bx bx-check"></i> Quotation workflows &amp; draft-saving functionality</li>
+                <li><i class="bx bx-check"></i> Internal dashboards for the estimation team</li>
+              </ul>
+              <div class="feature-links">
+                <a href="https://takeoff.guru" target="_blank" rel="noopener" class="link-arrow">Visit site <i class="bx bx-link-external"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <a class="feature-visual" href="https://naatiexperts.com" target="_blank" rel="noopener" aria-label="Open NAATI Experts">
+              <img src="assets/project-6.png" alt="NAATI Experts CCL training platform" loading="lazy" />
+            </a>
+            <div class="feature-body">
+              <span class="feature-kicker">Training Platform · Professional</span>
+              <h3>NAATI Experts</h3>
+              <p>A full-stack CCL training platform with authentication, role-based dashboards, Stripe subscription payments, trainer management and a blog CMS.</p>
+              <ul class="tags"><li>Full-stack</li><li>Stripe</li><li>RBAC</li><li>CMS</li></ul>
+              <div class="feature-links">
+                <a href="https://naatiexperts.com" target="_blank" rel="noopener" class="link-arrow">Visit site <i class="bx bx-link-external"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <a class="feature-visual" href="https://checkyourats.vercel.app/" target="_blank" rel="noopener" aria-label="Open ATS Resume Checker">
+              <img src="assets/project-8.png" alt="ATS Resume Checker app" loading="lazy" />
+            </a>
+            <div class="feature-body">
+              <span class="feature-kicker">AI Tool · Personal</span>
+              <h3>ATS Resume Checker</h3>
+              <p>Analyzes résumés against job descriptions to improve match scores and optimize for applicant tracking systems.</p>
+              <ul class="tags"><li>Next.js</li><li>LLM</li><li>TailwindCSS</li><li>Vercel</li></ul>
+              <div class="feature-links">
+                <a href="https://checkyourats.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Live demo <i class="bx bx-link-external"></i></a>
+                <a href="https://github.com/princid/ats" target="_blank" rel="noopener" class="link-arrow">Source <i class="bx bxl-github"></i></a>
+              </div>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-    <hr />
 
-    <!-- Achievements -->
-    <section class="achievements" id="achievements">
-      <div class="heading">
-        <h2><b>Achievements</b></h2>
-        <span>Competitive Programming & More</span>
-      </div>
-      <div class="achievements-container">
-        <div class="achievement-card">
-          <div class="achievement-icon">
-            <i class='bx bx-medal'></i>
-          </div>
-          <div class="achievement-content">
-            <h3>CodeChef Starters 98</h3>
-            <p>Secured <strong>Global Rank 123</strong> in CodeChef Starters 98 (Division 4) among thousands of participants.</p>
-          </div>
-        </div>
-        <div class="achievement-card">
-          <div class="achievement-icon">
-            <i class='bx bx-code-block'></i>
-          </div>
-          <div class="achievement-content">
-            <h3>100+ DSA Problems</h3>
-            <p>Solved <strong>100+ data structure and algorithm problems</strong> across CodeChef, LeetCode, GeeksforGeeks, and HackerRank.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <hr />
+        <!-- More projects -->
+        <h3 class="subhead reveal">More projects</h3>
+        <div class="project-grid">
+          <a class="project-card spotlight reveal" href="https://github.com/princid/UNICLUB" target="_blank" rel="noopener">
+            <div class="project-thumb"><img src="assets/project-1.png" alt="UNICLUB" loading="lazy" /></div>
+            <div class="project-body">
+              <div class="project-top"><h4>UNICLUB</h4><i class="bx bx-up-right-arrow-alt"></i></div>
+              <p>College community platform with event management and campus communication.</p>
+              <ul class="tags"><li>React</li><li>Node.js</li><li>MongoDB</li></ul>
+            </div>
+          </a>
 
-    <!-- Interests -->
-    <section class="interests" id="interests">
-      <div class="heading">
-        <h2><b>Interests</b></h2>
-        <span>Beyond Code</span>
-      </div>
-      <div class="interests-content">
-        <div class="interests-box">
-          <i class="bx bx-cricket-ball"></i>
-          <h3>Cricket</h3>
-        </div>
-        <div class="interests-box">
-          <i class="bx bx-pencil"></i>
-          <h3>Sketching & Creativity</h3>
-        </div>
-      </div>
-    </section>
-    <!-- Footer -->
-    <div class="footer" id="footer">
-      <h2>Contact Me</h2>
-      <div class="footer-social">
-        <a target="_blank" href="https://www.linkedin.com/in/princid/">
-          <i class="bx bxl-linkedin"></i>
-        </a>
-        <a target="_blank" href="https://github.com/princid"><i class="bx bxl-github"></i></a>
-        <a target="_blank" href="https://www.instagram.com/priincerajpoot/">
-          <i class="bx bxl-instagram"></i>
-        </a>
-        <a target="_blank"
-          href="https://mail.google.com/mail/u/0/?fs=1&tf=cm&to=connect.prince@outlook.com"
-        >
-          <i class="bx bxl-gmail"></i>
-        </a>
-      </div>
-    </div>
-    <!-- Copyright -->
-    <div class="copyright">
-      <p>
-        Made with 💖 by <a target="_blank" href="https://www.linkedin.com/in/princid/">Prince Kumar Singh</a> | All Rights Reserved.
-      </p>
-    </div>
+          <a class="project-card spotlight reveal" href="https://github.com/princid/Mingley" target="_blank" rel="noopener">
+            <div class="project-thumb"><img src="assets/mingley.png" alt="Mingley" loading="lazy" /></div>
+            <div class="project-body">
+              <div class="project-top"><h4>Mingley</h4><i class="bx bx-up-right-arrow-alt"></i></div>
+              <p>Social media app with real-time messaging, content sharing and engagement.</p>
+              <ul class="tags"><li>PHP</li><li>MySQL</li><li>AJAX</li></ul>
+            </div>
+          </a>
 
-    <!-- Schema Markup -->
+          <a class="project-card spotlight reveal" href="https://github.com/princid/Divynce_OpenAI" target="_blank" rel="noopener">
+            <div class="project-thumb"><img src="assets/Divynce.PNG" alt="Divynce OpenAI" loading="lazy" /></div>
+            <div class="project-body">
+              <div class="project-top"><h4>Divynce OpenAI</h4><i class="bx bx-up-right-arrow-alt"></i></div>
+              <p>AI app using OpenAI for intelligent content generation and interaction.</p>
+              <ul class="tags"><li>OpenAI API</li><li>React</li><li>Node.js</li></ul>
+            </div>
+          </a>
+
+          <a class="project-card spotlight reveal" href="https://github.com/princid/Expense-Tracker" target="_blank" rel="noopener">
+            <div class="project-thumb"><img src="assets/project-2.png" alt="Expense Tracker" loading="lazy" /></div>
+            <div class="project-body">
+              <div class="project-top"><h4>Expense Tracker</h4><i class="bx bx-up-right-arrow-alt"></i></div>
+              <p>Budget tracking, expense categorization and an analytics dashboard.</p>
+              <ul class="tags"><li>React</li><li>Chart.js</li><li>MongoDB</li></ul>
+            </div>
+          </a>
+
+          <a class="project-card spotlight reveal" href="https://www.figma.com/file/FuDKPLoM6brMfkCHWNbL3q/Google-Clock-UI-Design?node-id=0%3A1&amp;t=uQPSVyYFgBVMW832-1" target="_blank" rel="noopener">
+            <div class="project-thumb"><img src="assets/Google Clock.png" alt="Google Clock UI redesign" loading="lazy" /></div>
+            <div class="project-body">
+              <div class="project-top"><h4>Google Clock UI</h4><i class="bx bx-up-right-arrow-alt"></i></div>
+              <p>Reimagined Google Clock interface with improved UX, designed in Figma.</p>
+              <ul class="tags"><li>Figma</li><li>Material</li><li>UI/UX</li></ul>
+            </div>
+          </a>
+
+          <a class="project-card spotlight reveal" href="https://github.com/princid/princid.github.io" target="_blank" rel="noopener">
+            <div class="project-thumb"><img src="assets/portfolio.png" alt="Portfolio website" loading="lazy" /></div>
+            <div class="project-body">
+              <div class="project-top"><h4>This Portfolio</h4><i class="bx bx-up-right-arrow-alt"></i></div>
+              <p>Hand-crafted, dependency-free, responsive site with light &amp; dark themes.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </div>
+          </a>
+        </div>
+
+        <div class="center reveal">
+          <a href="https://github.com/princid" target="_blank" rel="noopener" class="btn btn-ghost">More on GitHub <i class="bx bxl-github"></i></a>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATION & ACHIEVEMENTS ============ -->
+      <section class="section container" id="education">
+        <header class="section-head reveal">
+          <span class="eyebrow">05 — Education &amp; Achievements</span>
+          <h2>Foundations &amp; <span class="gradient-text">milestones</span>.</h2>
+        </header>
+
+        <div class="edu-grid">
+          <article class="edu-card edu-main spotlight reveal">
+            <div class="edu-icon"><i class="bx bxs-graduation"></i></div>
+            <span class="job-date">Aug 2019 — Jul 2023</span>
+            <h3>B.Tech, Computer Science &amp; Engineering</h3>
+            <p class="job-company">I. K. Gujral Punjab Technical University</p>
+            <div class="cgpa">
+              <div class="cgpa-ring" style="--p: 81.6"><span>8.16</span></div>
+              <div><strong>CGPA</strong><span>out of 10</span></div>
+            </div>
+          </article>
+
+          <div class="edu-side">
+            <article class="edu-card spotlight reveal">
+              <div class="edu-row">
+                <div class="edu-icon small"><i class="bx bx-trophy"></i></div>
+                <div>
+                  <h4>Global Rank 123 — CodeChef Starters 98</h4>
+                  <p>Division 4, among thousands of participants.</p>
+                </div>
+              </div>
+            </article>
+            <article class="edu-card spotlight reveal">
+              <div class="edu-row">
+                <div class="edu-icon small"><i class="bx bx-code-block"></i></div>
+                <div>
+                  <h4>100+ DSA problems solved</h4>
+                  <p>Across CodeChef, LeetCode, GeeksforGeeks and HackerRank.</p>
+                </div>
+              </div>
+            </article>
+            <article class="edu-card spotlight reveal">
+              <div class="edu-row">
+                <div class="edu-icon small"><i class="bx bxs-school"></i></div>
+                <div>
+                  <h4>Higher Secondary (XII) · 2016 — 2018</h4>
+                  <p>S.A. Eklavya Degree College, Jamui · BSEB</p>
+                </div>
+              </div>
+            </article>
+            <article class="edu-card spotlight reveal">
+              <div class="edu-row">
+                <div class="edu-icon small"><i class="bx bxs-book-bookmark"></i></div>
+                <div>
+                  <h4>Secondary (X) · 2016</h4>
+                  <p>D.A.V. Public School, Jamui · CBSE</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section container" id="contact">
+        <div class="contact-card reveal">
+          <span class="eyebrow">06 — Contact</span>
+          <h2>Let's build something <span class="gradient-text">great</span> together.</h2>
+          <p>Have a role, a project, or an integration problem worth solving? My inbox is always open.</p>
+          <div class="contact-actions">
+            <a href="mailto:connect.prince@outlook.com" class="btn btn-primary btn-lg"><i class="bx bx-envelope"></i> connect.prince@outlook.com</a>
+            <button type="button" class="btn btn-ghost btn-lg" id="copy-email" data-email="connect.prince@outlook.com"><i class="bx bx-copy"></i> <span>Copy email</span></button>
+          </div>
+          <ul class="contact-social">
+            <li><a href="https://www.linkedin.com/in/princid/" target="_blank" rel="noopener"><i class="bx bxl-linkedin"></i> LinkedIn</a></li>
+            <li><a href="https://github.com/princid" target="_blank" rel="noopener"><i class="bx bxl-github"></i> GitHub</a></li>
+            <li><a href="https://www.instagram.com/priincerajpoot/" target="_blank" rel="noopener"><i class="bx bxl-instagram"></i> Instagram</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <p>© <span id="year">2026</span> Prince Kumar Singh. Designed &amp; built by hand.</p>
+      <a href="#home" class="back-top">Back to top <i class="bx bx-up-arrow-alt"></i></a>
+    </footer>
+
     <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "Person",
-      "name": "Prince Kumar Singh",
-      "alternateName": "princid",
-      "url": "https://princid.github.io",
-      "image": "assets/aboutme.png",
-      "sameAs": [
-        "https://www.linkedin.com/in/princid/",
-        "https://github.com/princid",
-        "https://www.instagram.com/priincerajpoot/"
-      ],
-      "jobTitle": "Software Engineer",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Mind2web LLP"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "I. K. Gujral Punjab Technical University"
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Prince Kumar Singh",
+        "alternateName": "princid",
+        "url": "https://princid.github.io",
+        "image": "https://princid.github.io/assets/prince-profile.jpg",
+        "email": "mailto:connect.prince@outlook.com",
+        "jobTitle": "Software Developer",
+        "worksFor": { "@type": "Organization", "name": "uEngage" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "I. K. Gujral Punjab Technical University" },
+        "knowsAbout": ["Node.js", "Laravel", "PostgreSQL", "React", "Next.js", "n8n", "REST APIs", "AI Automation"],
+        "sameAs": [
+          "https://www.linkedin.com/in/princid/",
+          "https://github.com/princid",
+          "https://www.instagram.com/priincerajpoot/"
+        ]
       }
-    }
     </script>
-
-    <!-- Link To JS -->
-    <script src="./js/script.js"></script>
+    <script src="./js/script.js" defer></script>
   </body>
 </html>
