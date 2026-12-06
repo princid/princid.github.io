@@ -120,26 +120,6 @@
   }, { threshold: 0.6 });
   document.querySelectorAll("[data-count]").forEach(function (el) { counterObserver.observe(el); });
 
-  /* ---------- Typing effect ---------- */
-  var typedEl = document.getElementById("typed");
-  var roles = ["Software Engineer", "Backend Developer", "Integration Engineer", "AI Automation Builder", "Full-Stack Developer"];
-  if (typedEl && !prefersReducedMotion) {
-    var r = 0, c = roles[0].length, deleting = true;
-    var tick = function () {
-      if (deleting) {
-        c--;
-        if (c === 0) { deleting = false; r = (r + 1) % roles.length; }
-      } else {
-        c++;
-      }
-      typedEl.textContent = roles[r].slice(0, c);
-      var delay = deleting ? 45 : 85;
-      if (!deleting && c === roles[r].length) { deleting = true; delay = 2000; }
-      setTimeout(tick, delay);
-    };
-    setTimeout(tick, 2200);
-  }
-
   /* ---------- Cursor spotlight on cards ---------- */
   if (window.matchMedia("(hover: hover)").matches) {
     document.addEventListener("pointermove", function (e) {

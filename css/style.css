@@ -179,6 +179,7 @@ strong { color: var(--text); font-weight: 600; }
   color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-2) 30%, transparent);
 }
+.badge-muted { color: var(--muted); background: var(--surface-2); border-color: var(--border); }
 .badge-live { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); border-color: color-mix(in srgb, var(--success) 30%, transparent); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
@@ -267,11 +268,12 @@ strong { color: var(--text); font-weight: 600; }
 }
 
 .hero-sub {
-  margin-top: 1.5rem; display: flex; align-items: center; gap: 0.6rem;
-  font-family: var(--font-mono); font-size: 1rem; color: var(--text-2);
+  margin-top: 1.5rem;
+  font-family: var(--font-mono); font-size: 1rem; line-height: 1.6; color: var(--text-2);
 }
-.typed-prefix { color: var(--accent-2); }
-.caret { display: inline-block; width: 9px; height: 1.1em; background: var(--accent-2); margin-left: -4px; animation: blink 1s steps(1) infinite; }
+.typed-prefix { color: var(--accent-2); margin-right: 0.5rem; }
+.caret { display: inline-block; width: 9px; height: 1.1em; background: var(--accent-2); margin-left: 4px; vertical-align: -0.2em; animation: blink 1s steps(1) infinite; }
+@media (max-width: 640px) { .hero-sub { font-size: 0.88rem; } }
 @keyframes blink { 50% { opacity: 0; } }
 
 .hero-desc { margin-top: 1.1rem; max-width: 560px; font-size: 1.08rem; color: var(--text-2); }
@@ -432,6 +434,8 @@ strong { color: var(--text); font-weight: 600; }
   display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
   font-family: var(--font-display); font-weight: 700; color: #fff; background: var(--grad);
 }
+.job-logo-img { overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--border-strong), 0 8px 24px -10px rgba(0, 0, 0, 0.6); }
+.job-logo-img img { width: 100%; height: 100%; object-fit: cover; }
 .job-head h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
 .job-company { color: var(--accent-2); font-weight: 500; font-size: 0.95rem; }
 
